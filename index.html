@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorik Maxhuni — Python & TypeScript Developer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0a0e14;
+    color: #e6edf3;
+    line-height: 1.6;
+  }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+
+  /* Hero */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(88,166,255,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    color: #58a6ff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #e6edf3, #58a6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.3rem;
+    color: #8b949e;
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+  .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, #58a6ff, #a371f7);
+    color: white;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+  .btn-secondary {
+    background: #161b22;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+  }
+  .btn-secondary:hover { border-color: #58a6ff; transform: translateY(-2px); }
+
+  /* Section titles */
+  .section { padding: 5rem 0; }
+  .section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+  .section-subtitle {
+    color: #8b949e;
+    margin-bottom: 3rem;
+    font-size: 1.05rem;
+  }
+
+  /* Projects grid */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: all 0.25s;
+  }
+  .project-card:hover {
+    border-color: #58a6ff;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(88,166,255,0.1);
+  }
+  .project-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .project-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .project-card p { color: #8b949e; font-size: 0.92rem; margin-bottom: 1rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.2rem; }
+  .tag {
+    background: #21262d;
+    color: #58a6ff;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .project-links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .project-link {
+    color: #58a6ff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .project-link:hover { text-decoration: underline; }
+  .project-link.run-now {
+    color: #3fb950;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .skill-pill {
+    background: #161b22;
+    border: 1px solid #30363d;
+    color: #e6edf3;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* About */
+  .about-text {
+    font-size: 1.1rem;
+    color: #c9d1d9;
+    max-width: 700px;
+  }
+
+  /* Contact */
+  .contact-box {
+    background: linear-gradient(135deg, #161b22, #0d1117);
+    border: 1px solid #30363d;
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+  }
+  .contact-box h2 { font-size: 2rem; margin-bottom: 1rem; }
+  .contact-box p { color: #8b949e; margin-bottom: 2rem; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 0;
+    color: #6e7681;
+    font-size: 0.85rem;
+    border-top: 1px solid #21262d;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2.3rem; }
+    .hero p { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-tag">Open to work</div>
+      <h1>Lorik Maxhuni</h1>
+      <p>Python & TypeScript developer building automation tools and AI-powered applications. 7 projects shipped, all free, all deployed.</p>
+      <div class="hero-links">
+        <a href="https://github.com/Lorik2307" class="btn btn-primary" target="_blank">View GitHub →</a>
+        <a href="#projects" class="btn btn-secondary">See Projects</a>
+        <a href="mailto:lorikmaxhuni23@icloud.com" class="btn btn-secondary">Contact Me</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-title">About</div>
+      <p class="about-text">
+        I'm a Python and TypeScript developer with a background in customer service, sales, and digital marketing — now fully focused on building software. I specialize in automation, webhook systems, and AI-powered tools using modern APIs. I recently built and deployed 7 full projects from scratch, including autonomous AI agents and developer tooling. Currently completing a Bachelor's degree in Programming and actively looking for a developer or automation engineer role.
+      </p>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-title">Projects</div>
+      <div class="section-subtitle">7 tools, built and deployed from scratch</div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-icon">🎁</div>
+          <h3>GitWrapped</h3>
+          <p>Spotify Wrapped, but for your GitHub profile. Generates a visual recap of any GitHub user's coding year.</p>
+          <div class="project-tags">
+            <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">GitHub API</span>
+          </div>
+          <div class="project-links">
+            <a href="https://lorik-gitwrapped.onrender.com/" class="project-link run-now" target="_blank">Run Now →</a>
+            <a href="https://github.com/Lorik2307/gitwrapped" class="project-link" target="_blank">View on GitHub →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🧠</div>
+          <h3>DevFlow</h3>
+          <p>AI code review tool that finds bugs, scans for security issues, rates code quality, and writes unit tests automatically.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span><span class="tag">Groq AI</span><span class="tag">Streamlit</span>
+          </div>
+          <div class="project-links">
+            <a href="https://lorik-devflow.streamlit.app/" class="project-link run-now" target="_blank">Run Now →</a>
+            <a href="https://github.com/Lorik2307/devflow" class="project-link" target="_blank">View on GitHub →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">💼</div>
+          <h3>HireBot</h3>
+          <p>Scores your resume against any job description, finds missing skills, and writes a tailored cover letter.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span><span class="tag">Groq AI</span><span class="tag">PyPDF2</span>
+          </div>
+          <div class="project-links">
+            <a href="https://lorik-hirebot.streamlit.app/" class="project-link run-now" target="_blank">Run Now →</a>
+            <a href="https://github.com/Lorik2307/hirebot" class="project-link" target="_blank">View on GitHub →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🕵️</div>
+          <h3>AutoAgent</h3>
+          <p>An autonomous AI agent that researches any topic online and emails you a full structured report.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span><span class="tag">Groq AI</span><span class="tag">BeautifulSoup</span>
+          </div>
+          <div class="project-links">
+            <a href="https://lorik-autoagent.streamlit.app/" class="project-link run-now" target="_blank">Run Now →</a>
+            <a href="https://github.com/Lorik2307/autoagent" class="project-link" target="_blank">View on GitHub →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🤖</div>
+          <h3>DocBot</h3>
+          <p>Upload a PDF, ask questions in plain English, and get answers grounded in the document's content.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span><span class="tag">Groq AI</span><span class="tag">Streamlit</span>
+          </div>
+          <div class="project-links">
+            <a href="https://lorik-docbot.streamlit.app/" class="project-link run-now" target="_blank">Run Now →</a>
+            <a href="https://github.com/Lorik2307/docbot" class="project-link" target="_blank">View on GitHub →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🔗</div>
+          <h3>FlowBridge</h3>
+          <p>A webhook server that listens for events and automatically forwards them to Slack in real time.</p>
+          <div class="project-tags">
+            <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Slack API</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Lorik2307/flowbridge" class="project-link" target="_blank">View on GitHub →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🐍</div>
+          <h3>AutoReport</h3>
+          <p>Fully automated weather email reporter that runs daily with zero manual input.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span><span class="tag">Gmail SMTP</span><span class="tag">Automation</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Lorik2307/autoreport" class="project-link" target="_blank">View on GitHub →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-title">Skills</div>
+      <div class="skills-grid">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">TypeScript</span>
+        <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">C#</span>
+        <span class="skill-pill">HTML/CSS</span>
+        <span class="skill-pill">REST APIs</span>
+        <span class="skill-pill">AI Integration</span>
+        <span class="skill-pill">Automation</span>
+        <span class="skill-pill">Git</span>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact-box">
+        <h2>Let's talk</h2>
+        <p>Open to developer and automation engineer roles. Reach out anytime.</p>
+        <div class="hero-links" style="justify-content: center;">
+          <a href="mailto:lorikmaxhuni23@icloud.com" class="btn btn-primary">Email Me</a>
+          <a href="https://github.com/Lorik2307" class="btn btn-secondary" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/lorik-maxhuni-1a0419371/" class="btn btn-secondary" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Built by Lorik Maxhuni — Pristina, Kosovo
+  </footer>
+
+</body>
+</html>
